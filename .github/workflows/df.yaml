@@ -57,7 +57,7 @@ jobs:
         sha256sum "installer.${FILE_EXTENSION}" | tr 'a-f' 'A-F'
 
     - name: 上传获取的文件
-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         archive: false
         path: installer.${{ env.file_extension }}
@@ -65,7 +65,7 @@ jobs:
 
     - name: 设置 Rust
       # 用于后续的 `cargo binstall` 安装
-      uses: cargo-bins/cargo-binstall@30b5ca8b54e1dcffd9548bc87ede1531310fdc67 # v1.20.0
+      uses: cargo-bins/cargo-binstall@61bf47cba4e290bf1ba43faad383b29f44f7e5c6 # v1.30.0
       env:
         GITHUB_TOKEN: ${{ github.token }}
 
